@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cp_share/models/transfer_item.dart';
@@ -70,6 +71,24 @@ void main() {
         .sendFile(file)
         .timeout(const Duration(seconds: 10));
     expect(uploaded.fileName, 'sample.txt');
+    final inboxResponse = await http.get(
+      Uri.parse('$url/inbox'),
+      headers: {'X-Token': 'TEST1234'},
+    );
+    final remoteItems =
+        (jsonDecode(inboxResponse.body) as Map<String, dynamic>)['items']
+            as List;
+    expect(
+      remoteItems.every((item) => !(item as Map).containsKey('localPath')),
+      isTrue,
+      reason:
+          'Network metadata must not disclose private host filesystem paths',
+    );
+    expect(
+      server.inbox.first.toJson()['localPath'],
+      isNotNull,
+      reason: 'Local history must retain attachment paths',
+    );
     expect(
       await File(server.inbox.first.localPath!).readAsString(),
       'File transfer content',

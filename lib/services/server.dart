@@ -74,7 +74,6 @@ class ShareServer {
       ..get('/ws', webSocketHandler(_onSocket));
 
     final handler = const Pipeline()
-        .addMiddleware(logRequests())
         .addMiddleware(_cors)
         .addHandler(router.call);
 
@@ -107,7 +106,10 @@ class ShareServer {
       text: text,
     );
     _add(item);
-    _broadcast({'type': 'transfer', 'item': item.toJson()});
+    _broadcast({
+      'type': 'transfer',
+      'item': item.toJson(includeLocalPath: false),
+    });
     return item;
   }
 
@@ -136,7 +138,10 @@ class ShareServer {
     );
     _files[item.id] = saved;
     _add(item);
-    _broadcast({'type': 'transfer', 'item': item.toJson()});
+    _broadcast({
+      'type': 'transfer',
+      'item': item.toJson(includeLocalPath: false),
+    });
     return item;
   }
 
@@ -194,7 +199,9 @@ class ShareServer {
       return Response.forbidden('unauthorized');
     }
     return Response.ok(
-      jsonEncode({'items': inbox.map((e) => e.toJson()).toList()}),
+      jsonEncode({
+        'items': inbox.map((e) => e.toJson(includeLocalPath: false)).toList(),
+      }),
       headers: {'content-type': 'application/json'},
     );
   }
@@ -217,9 +224,12 @@ class ShareServer {
       text: text,
     );
     _add(item);
-    _broadcast({'type': 'transfer', 'item': item.toJson()});
+    _broadcast({
+      'type': 'transfer',
+      'item': item.toJson(includeLocalPath: false),
+    });
     return Response.ok(
-      jsonEncode(item.toJson()),
+      jsonEncode(item.toJson(includeLocalPath: false)),
       headers: {'content-type': 'application/json'},
     );
   }
@@ -300,9 +310,12 @@ class ShareServer {
     );
     _files[item.id] = saved;
     _add(item);
-    _broadcast({'type': 'transfer', 'item': item.toJson()});
+    _broadcast({
+      'type': 'transfer',
+      'item': item.toJson(includeLocalPath: false),
+    });
     return Response.ok(
-      jsonEncode(item.toJson()),
+      jsonEncode(item.toJson(includeLocalPath: false)),
       headers: {'content-type': 'application/json'},
     );
   }
@@ -374,7 +387,9 @@ class ShareServer {
             socket.sink.add(
               jsonEncode({
                 'type': 'auth_ok',
-                'inbox': inbox.map((e) => e.toJson()).toList(),
+                'inbox': inbox
+                    .map((e) => e.toJson(includeLocalPath: false))
+                    .toList(),
               }),
             );
           } else {
@@ -397,7 +412,10 @@ class ShareServer {
             text: text,
           );
           _add(item);
-          _broadcast({'type': 'transfer', 'item': item.toJson()});
+          _broadcast({
+            'type': 'transfer',
+            'item': item.toJson(includeLocalPath: false),
+          });
         }
       },
       onDone: () {

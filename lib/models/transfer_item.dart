@@ -31,7 +31,7 @@ class TransferItem {
 
   bool get isMedia => kind == TransferKind.image || kind == TransferKind.file;
 
-  Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson({bool includeLocalPath = true}) => {
     'id': id,
     'kind': kind.name,
     'direction': direction.name,
@@ -39,7 +39,7 @@ class TransferItem {
     'text': text,
     'fileName': fileName,
     'mimeType': mimeType,
-    'localPath': localPath,
+    if (includeLocalPath) 'localPath': localPath,
     'sizeBytes': sizeBytes,
   };
 

@@ -7,7 +7,8 @@ Send text, images, and files between your **Fedora PC** and **Android phone** ov
 CPShare uses HTTP and WebSocket connections on the local network, without TLS.
 The pairing token authenticates clients but does not encrypt traffic. Use a trusted
 private LAN; do not forward port 8787 to the internet. Tokens, conversation history,
-and attachments are stored locally. Android release builds currently use the debug
+and attachments are stored locally. Host filesystem paths are omitted from network
+transfer metadata, and request URLs are not logged by the server. Android release builds currently use the debug
 signing configuration and are intended for development/sideload testing.
 
 ## How it works
