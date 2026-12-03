@@ -2,6 +2,11 @@
 
 Send text, images, and files between your **Fedora PC** and **Android phone** over the same Wi‑Fi network. No cloud account — traffic stays on your LAN.
 
+<p><img src="docs/images/android-pairing.png" width="320" alt="CPShare Android pairing interface captured on a disposable emulator" /></p>
+
+Actual Android pairing screen captured from the CI-built debug APK on a disposable
+emulator. The preview does not demonstrate a physical cross-device transfer.
+
 ## Network and privacy
 
 CPShare uses HTTP and WebSocket connections on the local network, without TLS.
@@ -108,9 +113,10 @@ lib/
 ## Verified release preparation
 
 The audit ran Flutter 3.44.7 / Dart 3.12.2: static analysis reported no issues,
-all 14 tests passed, and the Linux release bundle built successfully. Android
-build and physical-device checks are tracked separately; these results do not
-claim camera, notifications, or cross-device behavior was verified on hardware.
+all 14 tests passed, and the Linux release bundle built successfully. The Android
+debug APK also built successfully in GitHub Actions and installed/launched on a
+disposable emulator. These results do not claim camera, notifications, or
+cross-device behavior was verified on physical hardware.
 
 ## Validation
 
