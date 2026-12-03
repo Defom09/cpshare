@@ -1,0 +1,39 @@
+name: cp_share
+description: Share text, images, and files between Fedora PC and Android over local WiFi.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+  shelf_web_socket: ^3.0.0
+  web_socket_channel: ^3.0.2
+  http: ^1.2.2
+  http_parser: ^4.1.2
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.0.0
+  file_picker: ^8.1.7
+  path_provider: ^2.1.5
+  shared_preferences: ^2.3.5
+  uuid: ^4.5.1
+  desktop_drop: ^0.8.4
+  network_info_plus: ^6.1.3
+  path: ^1.9.1
+  open_filex: ^4.7.0
+  mime: ^2.0.0
+  collection: ^1.19.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

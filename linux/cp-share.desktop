@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CP Share
+Comment=Share text, images, and files over your local network
+Exec=cp_share
+Icon=cp-share
+Terminal=false
+Categories=Network;FileTransfer;
+StartupNotify=true
+StartupWMClass=cp_share
